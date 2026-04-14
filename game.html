@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Manager, Leader or Coach</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #185FA5; --blue-bg: #E6F1FB; --blue-mid: #378ADD;
+    --green: #0F6E56; --green-bg: #E1F5EE; --green-mid: #1D9E75;
+    --purple: #534AB7; --purple-bg: #EEEDFE; --purple-mid: #7F77DD;
+    --red-bg: #FCEBEB; --red: #791F1F; --red-mid: #F09595;
+    --correct-bg: #EAF3DE; --correct: #27500A; --correct-mid: #97C459;
+    --text: #1a1a1a; --text2: #555; --text3: #999;
+    --border: #e0e0e0; --bg: #f5f5f5; --card: #fff;
+    --radius: 14px; --radius-sm: 10px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* PROGRESS BAR */
+  .progress-bar { height: 4px; background: #e0e0e0; position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+  .progress-fill { height: 100%; background: var(--blue-mid); transition: width 0.4s ease; }
+
+  /* SCREEN */
+  .screen { display: none; min-height: 100vh; padding: 20px 16px 40px; max-width: 500px; margin: 0 auto; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* WELCOME SCREEN */
+  .welcome-logo { width: 60px; height: 60px; background: var(--blue-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 40px auto 24px; font-size: 26px; }
+  .welcome-title { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 8px; }
+  .welcome-sub { font-size: 15px; color: var(--text2); text-align: center; margin-bottom: 36px; line-height: 1.5; }
+  .field-label { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .field-group { margin-bottom: 18px; }
+  .field-input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 16px; color: var(--text); background: var(--card); outline: none; transition: border-color 0.2s; }
+  .field-input:focus { border-color: var(--blue-mid); }
+  .field-hint { font-size: 12px; color: var(--text3); margin-top: 5px; }
+  .session-badge { background: var(--blue-bg); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .session-badge .code { font-weight: 700; font-size: 18px; color: var(--blue); letter-spacing: 1px; }
+  .session-badge .label { font-size: 12px; color: var(--blue); }
+  .start-btn { width: 100%; padding: 16px; background: var(--blue-mid); color: #fff; font-size: 17px; font-weight: 600; border: none; border-radius: var(--radius); cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+  .start-btn:hover { background: var(--blue); }
+  .start-btn:disabled { background: #bbb; cursor: not-allowed; }
+
+  /* GAME SCREEN */
+  .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-top: 12px; }
+  .player-name { font-size: 13px; color: var(--text2); font-weight: 500; }
+  .card-counter { font-size: 13px; color: var(--text3); }
+  .score-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .score-pill { flex: 1; text-align: center; padding: 8px 4px; border-radius: 8px; }
+  .score-pill .cat { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .score-pill .num { font-size: 18px; font-weight: 700; }
+  .score-pill.m { background: var(--blue-bg); color: var(--blue); }
+  .score-pill.l { background: var(--green-bg); color: var(--green); }
+  .score-pill.c { background: var(--purple-bg); color: var(--purple); }
+  .behavior-card { background: var(--card); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 32px 24px; text-align: center; min-height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; transition: border-color 0.2s; flex-direction: column; gap: 8px; }
+  .behavior-card.correct-card { border-color: var(--correct-mid); background: var(--correct-bg); }
+  .behavior-card.wrong-card { border-color: var(--red-mid); background: var(--red-bg); }
+  .behavior-text { font-size: 20px; font-weight: 600; line-height: 1.4; color: var(--text); }
+  .feedback-text { font-size: 14px; font-weight: 500; }
+  .feedback-text.correct { color: var(--correct); }
+  .feedback-text.wrong { color: var(--red); }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .cat-btn { padding: 18px 8px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; border: 2px solid transparent; cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; }
+  .cat-btn:active { transform: scale(0.96); }
+  .cat-btn.m { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
+  .cat-btn.l { background: var(--green-bg); color: var(--green); border-color: transparent; }
+  .cat-btn.c { background: var(--purple-bg); color: var(--purple); border-color: transparent; }
+  .cat-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .cat-btn.selected-correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); }
+  .cat-btn.selected-wrong { border-color: var(--red-mid); background: var(--red-bg); color: var(--red); }
+  .cat-btn.reveal-correct { border-color: var(--correct); }
+  .next-btn { width: 100%; padding: 15px; background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); font-size: 16px; font-weight: 600; cursor: pointer; color: var(--text); display: none; }
+  .next-btn.visible { display: block; }
+  .saving-indicator { text-align: center; font-size: 12px; color: var(--text3); padding: 8px; }
+
+  /* RESULTS SCREEN */
+  .results-header { text-align: center; padding-top: 40px; margin-bottom: 32px; }
+  .results-icon { font-size: 48px; margin-bottom: 12px; }
+  .results-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .results-sub { font-size: 15px; color: var(--text2); }
+  .results-score-card { background: var(--card); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 24px; margin-bottom: 20px; }
+  .results-score-card .big-score { font-size: 48px; font-weight: 800; color: var(--blue); text-align: center; }
+  .results-score-card .score-label { font-size: 14px; color: var(--text2); text-align: center; margin-top: 4px; }
+  .results-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .breakdown-cell { padding: 14px 8px; border-radius: var(--radius-sm); text-align: center; }
+  .breakdown-cell .cat-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .breakdown-cell .cat-val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .breakdown-cell.m { background: var(--blue-bg); color: var(--blue); }
+  .breakdown-cell.l { background: var(--green-bg); color: var(--green); }
+  .breakdown-cell.c { background: var(--purple-bg); color: var(--purple); }
+  .answer-key-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--text2); }
+  .answer-key { background: var(--card); border-radius: var(--radius); border: 1.5px solid var(--border); overflow: hidden; margin-bottom: 24px; }
+  .ak-section { padding: 16px; border-bottom: 1px solid var(--border); }
+  .ak-section:last-child { border-bottom: none; }
+  .ak-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .ak-section-title.m { color: var(--blue); }
+  .ak-section-title.l { color: var(--green); }
+  .ak-section-title.c { color: var(--purple); }
+  .ak-items { display: flex; flex-direction: column; gap: 4px; }
+  .ak-item { font-size: 13px; color: var(--text2); padding: 4px 0; border-bottom: 1px solid #f0f0f0; line-height: 1.4; }
+  .ak-item:last-child { border-bottom: none; }
+  .replay-btn { width: 100%; padding: 15px; background: var(--blue-mid); color: #fff; font-size: 16px; font-weight: 600; border: none; border-radius: var(--radius); cursor: pointer; }
+
+  /* SAVING SCREEN */
+  .saving-screen { justify-content: center; align-items: center; text-align: center; }
+  .saving-spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--blue-mid); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<!-- WELCOME -->
+<div class="screen active" id="screen-welcome">
+  <div class="welcome-logo">🎯</div>
+  <h1 class="welcome-title">Manager, Leader or Coach?</h1>
+  <p class="welcome-sub">Sort 37 workplace behaviors into the right category. How well do you know the difference?</p>
+
+  <div id="session-display"></div>
+
+  <div class="field-group">
+    <div class="field-label">Your name</div>
+    <input class="field-input" id="input-name" type="text" placeholder="e.g. Ahmed Hassan" autocomplete="name" />
+  </div>
+  <div class="field-group">
+    <div class="field-label">Team name <span style="font-weight:400;text-transform:none;">(optional)</span></div>
+    <input class="field-input" id="input-team" type="text" placeholder="e.g. Team A" />
+    <div class="field-hint">Leave blank if you're playing individually</div>
+  </div>
+  <div id="session-input-group" class="field-group" style="display:none;">
+    <div class="field-label">Session code</div>
+    <input class="field-input" id="input-session" type="text" placeholder="Enter code from your trainer" style="text-transform:uppercase;" />
+  </div>
+
+  <button class="start-btn" id="start-btn" onclick="startGame()">Start Activity</button>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="screen-game">
+  <div class="game-header">
+    <div class="player-name" id="display-name">—</div>
+    <div class="card-counter" id="counter">1 / 37</div>
+  </div>
+  <div class="score-row">
+    <div class="score-pill m"><div class="cat">Mgr</div><div class="num" id="s-mgr">0</div></div>
+    <div class="score-pill l"><div class="cat">Ldr</div><div class="num" id="s-ldr">0</div></div>
+    <div class="score-pill c"><div class="cat">Cch</div><div class="num" id="s-cch">0</div></div>
+  </div>
+  <div class="behavior-card" id="behavior-card">
+    <div class="behavior-text" id="behavior-text"></div>
+    <div class="feedback-text" id="feedback-text"></div>
+  </div>
+  <div class="btn-grid">
+    <button class="cat-btn m" id="btn-mgr" onclick="guess('Manager')">Manager</button>
+    <button class="cat-btn l" id="btn-ldr" onclick="guess('Leader')">Leader</button>
+    <button class="cat-btn c" id="btn-cch" onclick="guess('Coach')">Coach</button>
+  </div>
+  <button class="next-btn" id="next-btn" onclick="nextCard()">Next →</button>
+  <div class="saving-indicator" id="saving-indicator"></div>
+</div>
+
+<!-- SAVING -->
+<div class="screen saving-screen" id="screen-saving">
+  <div class="saving-spinner"></div>
+  <p style="font-size:16px;color:#555;">Saving your results…</p>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="screen-results">
+  <div class="results-header">
+    <div class="results-icon" id="results-icon">🏆</div>
+    <h2 class="results-title" id="results-title">Activity Complete!</h2>
+    <p class="results-sub" id="results-sub"></p>
+  </div>
+  <div class="results-score-card">
+    <div class="big-score" id="final-score">0</div>
+    <div class="score-label">correct out of 37</div>
+  </div>
+  <div class="results-breakdown">
+    <div class="breakdown-cell m"><div class="cat-name">Manager</div><div class="cat-val" id="res-mgr">0</div></div>
+    <div class="breakdown-cell l"><div class="cat-name">Leader</div><div class="cat-val" id="res-ldr">0</div></div>
+    <div class="breakdown-cell c"><div class="cat-name">Coach</div><div class="cat-val" id="res-cch">0</div></div>
+  </div>
+  <p class="answer-key-title">Answer key</p>
+  <div class="answer-key" id="answer-key"></div>
+  <button class="replay-btn" onclick="location.reload()">Play Again</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = 'https://yhpetiytyenkgmwhjmyt.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlocGV0aXl0eWVua2dtd2hqbXl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTIxMTQsImV4cCI6MjA5MTc2ODExNH0.2SOJY4-D0hS_k4JJEfwpqWNhz--wq9QUNKEM3SNwgg8';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const BEHAVIORS = [
+  {text:"Scheduling work",answer:"Manager"},
+  {text:"Delegating tasks",answer:"Manager"},
+  {text:"Use analytical data to support recommendations",answer:"Manager"},
+  {text:"Ensuring predictability",answer:"Manager"},
+  {text:"Co-ordinate effort",answer:"Manager"},
+  {text:"Co-ordinate resources",answer:"Manager"},
+  {text:"Give orders and instructions",answer:"Manager"},
+  {text:"Guide progress",answer:"Manager"},
+  {text:"Evaluate progress",answer:"Manager"},
+  {text:"Check task completion",answer:"Manager"},
+  {text:"Follow systems and procedures",answer:"Manager"},
+  {text:"Monitor budgets and tasks",answer:"Manager"},
+  {text:"Use analytical data to forecast trends",answer:"Manager"},
+  {text:"Monitoring progress",answer:"Manager"},
+  {text:"Appeal to rational thinking",answer:"Manager"},
+  {text:"Plan and prioritise steps to task achievement",answer:"Manager"},
+  {text:"Build teams",answer:"Leader"},
+  {text:"Motivating staff",answer:"Leader"},
+  {text:"Act as interface between team and outside",answer:"Leader"},
+  {text:"Explain goals, plan and roles",answer:"Leader"},
+  {text:"Inspiring people",answer:"Leader"},
+  {text:"Appeal to peoples' emotions",answer:"Leader"},
+  {text:"Sharing a vision",answer:"Leader"},
+  {text:"Provide focus",answer:"Leader"},
+  {text:"Monitor feelings and morale",answer:"Leader"},
+  {text:"Create a culture",answer:"Leader"},
+  {text:"Create a positive team feeling",answer:"Leader"},
+  {text:"Ensure effective induction opportunities",answer:"Leader"},
+  {text:"Look over the horizon",answer:"Leader"},
+  {text:"Take risks",answer:"Leader"},
+  {text:"Be a good role model",answer:"Leader"},
+  {text:"Provide feedback on performance",answer:"Coach"},
+  {text:"Provide development opportunities",answer:"Coach"},
+  {text:"Unleashing potential",answer:"Coach"},
+  {text:"Focus on behaviors",answer:"Coach"},
+  {text:"Observe performance",answer:"Coach"},
+  {text:"Support development",answer:"Coach"},
+  {text:"Provides safe environment for learning",answer:"Coach"},
+];
+
+let state = { cards:[], idx:0, answered:false, score:{Manager:0,Leader:0,Coach:0}, answers:[], participantId:null, sessionCode:'', playerName:'', teamName:'' };
+
+function shuffle(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+
+function getSessionFromURL(){
+  const p = new URLSearchParams(window.location.search);
+  return (p.get('session')||'').toUpperCase().trim();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const code = getSessionFromURL();
+  if(code){
+    document.getElementById('session-display').innerHTML = `
+      <div class="session-badge">
+        <div>
+          <div class="label">Session</div>
+          <div class="code">${code}</div>
+        </div>
+      </div>`;
+  } else {
+    document.getElementById('session-input-group').style.display = 'block';
+  }
+});
+
+async function startGame(){
+  const name = document.getElementById('input-name').value.trim();
+  const team = document.getElementById('input-team').value.trim();
+  let session = getSessionFromURL();
+  if(!session) session = document.getElementById('input-session').value.trim().toUpperCase();
+  if(!name){ document.getElementById('input-name').focus(); return; }
+  if(!session){ document.getElementById('input-session').focus(); return; }
+  document.getElementById('start-btn').disabled = true;
+  document.getElementById('start-btn').textContent = 'Setting up…';
+
+  const { data, error } = await sb.from('participants').insert({
+    session_code: session, name, team_name: team || null, score:0, total_answered:0, total_correct:0, completed:false, answers:[]
+  }).select().single();
+
+  if(error){ document.getElementById('start-btn').disabled=false; document.getElementById('start-btn').textContent='Start Activity'; alert('Connection error. Please try again.'); return; }
+
+  state.participantId = data.id;
+  state.sessionCode = session;
+  state.playerName = name;
+  state.teamName = team;
+  state.cards = shuffle(BEHAVIORS);
+  state.idx = 0;
+  state.score = {Manager:0,Leader:0,Coach:0};
+  state.answers = [];
+
+  document.getElementById('display-name').textContent = team ? `${name} · ${team}` : name;
+  showScreen('screen-game');
+  renderCard();
+}
+
+function renderCard(){
+  const card = state.cards[state.idx];
+  state.answered = false;
+  document.getElementById('prog').style.width = ((state.idx/state.cards.length)*100)+'%';
+  document.getElementById('counter').textContent = `${state.idx+1} / ${state.cards.length}`;
+  document.getElementById('behavior-text').textContent = card.text;
+  document.getElementById('feedback-text').textContent = '';
+  document.getElementById('behavior-card').className = 'behavior-card';
+  document.getElementById('next-btn').className = 'next-btn';
+  document.getElementById('saving-indicator').textContent = '';
+  const buttons = ['btn-mgr','btn-ldr','btn-cch'];
+  buttons.forEach(id => { const b=document.getElementById(id); b.disabled=false; b.className=b.className.split(' ')[0]+' '+b.className.split(' ')[1]; });
+  ['btn-mgr','btn-ldr','btn-cch'].forEach(id => { document.getElementById(id).className = document.getElementById(id).className.replace(/ selected-correct| selected-wrong| reveal-correct/g,''); });
+  document.getElementById('btn-mgr').className = 'cat-btn m';
+  document.getElementById('btn-ldr').className = 'cat-btn l';
+  document.getElementById('btn-cch').className = 'cat-btn c';
+  document.getElementById('s-mgr').textContent = state.score.Manager;
+  document.getElementById('s-ldr').textContent = state.score.Leader;
+  document.getElementById('s-cch').textContent = state.score.Coach;
+}
+
+function guess(cat){
+  if(state.answered) return;
+  state.answered = true;
+  const card = state.cards[state.idx];
+  const correct = card.answer;
+  const isRight = cat === correct;
+  if(isRight){ state.score[correct]++; }
+  state.answers.push({ behavior: card.text, guessed: cat, correct, is_correct: isRight });
+
+  const btnMap = {Manager:'btn-mgr',Leader:'btn-ldr',Coach:'btn-cch'};
+  ['Manager','Leader','Coach'].forEach(c => document.getElementById(btnMap[c]).disabled = true);
+  document.getElementById(btnMap[cat]).className += isRight ? ' selected-correct' : ' selected-wrong';
+  if(!isRight) document.getElementById(btnMap[correct]).className += ' reveal-correct';
+
+  const card_el = document.getElementById('behavior-card');
+  const fb = document.getElementById('feedback-text');
+  if(isRight){
+    card_el.className = 'behavior-card correct-card';
+    fb.textContent = `Correct! This is a ${correct} behavior.`;
+    fb.className = 'feedback-text correct';
+  } else {
+    card_el.className = 'behavior-card wrong-card';
+    fb.textContent = `This is a ${correct} behavior.`;
+    fb.className = 'feedback-text wrong';
+  }
+  document.getElementById('next-btn').className = 'next-btn visible';
+  document.getElementById('next-btn').textContent = state.idx+1 < state.cards.length ? 'Next →' : 'See Results';
+  saveProgress(false);
+}
+
+async function saveProgress(completed){
+  const totalCorrect = Object.values(state.score).reduce((a,b)=>a+b,0);
+  document.getElementById('saving-indicator').textContent = 'Saving…';
+  const { error } = await sb.from('participants').update({
+    score: totalCorrect,
+    total_answered: state.answers.length,
+    total_correct: totalCorrect,
+    completed,
+    answers: state.answers
+  }).eq('id', state.participantId);
+  if(!error) document.getElementById('saving-indicator').textContent = '';
+}
+
+function nextCard(){
+  state.idx++;
+  if(state.idx >= state.cards.length){ finishGame(); return; }
+  renderCard();
+}
+
+async function finishGame(){
+  showScreen('screen-saving');
+  await saveProgress(true);
+  showResults();
+}
+
+function showResults(){
+  const total = Object.values(state.score).reduce((a,b)=>a+b,0);
+  document.getElementById('final-score').textContent = total;
+  document.getElementById('results-sub').textContent = `${state.playerName}${state.teamName?' · '+state.teamName:''}`;
+  document.getElementById('res-mgr').textContent = state.score.Manager;
+  document.getElementById('res-ldr').textContent = state.score.Leader;
+  document.getElementById('res-cch').textContent = state.score.Coach;
+  const pct = Math.round((total/37)*100);
+  if(pct>=80){ document.getElementById('results-icon').textContent='🏆'; document.getElementById('results-title').textContent='Excellent!'; }
+  else if(pct>=60){ document.getElementById('results-icon').textContent='👍'; document.getElementById('results-title').textContent='Good effort!'; }
+  else { document.getElementById('results-icon').textContent='💡'; document.getElementById('results-title').textContent='Room to grow!'; }
+
+  const byCategory = {Manager:[],Leader:[],Coach:[]};
+  BEHAVIORS.forEach(b=>byCategory[b.answer].push(b.text));
+  const colorMap = {Manager:'m',Leader:'l',Coach:'c'};
+  document.getElementById('answer-key').innerHTML = ['Manager','Leader','Coach'].map(cat=>`
+    <div class="ak-section">
+      <div class="ak-section-title ${colorMap[cat]}">${cat} (${byCategory[cat].length})</div>
+      <div class="ak-items">${byCategory[cat].map(t=>`<div class="ak-item">${t}</div>`).join('')}</div>
+    </div>`).join('');
+  document.getElementById('prog').style.width = '100%';
+  showScreen('screen-results');
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>

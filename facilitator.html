@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Facilitator Dashboard — Manager, Leader or Coach</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #185FA5; --blue-bg: #E6F1FB; --blue-mid: #378ADD;
+    --green: #0F6E56; --green-bg: #E1F5EE; --green-mid: #1D9E75;
+    --purple: #534AB7; --purple-bg: #EEEDFE; --purple-mid: #7F77DD;
+    --amber: #854F0B; --amber-bg: #FAEEDA; --amber-mid: #EF9F27;
+    --red-bg: #FCEBEB; --red: #791F1F;
+    --correct-bg: #EAF3DE; --correct: #27500A;
+    --text: #1a1a1a; --text2: #555; --text3: #999;
+    --border: #e0e0e0; --bg: #f0f0f0; --card: #fff;
+    --radius: 14px; --radius-sm: 10px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* SETUP SCREEN */
+  .setup-wrap { max-width: 480px; margin: 0 auto; padding: 60px 20px; }
+  .setup-logo { font-size: 40px; text-align: center; margin-bottom: 16px; }
+  .setup-title { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+  .setup-sub { font-size: 15px; color: var(--text2); text-align: center; margin-bottom: 36px; line-height: 1.5; }
+  .field-group { margin-bottom: 16px; }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .field-input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 16px; color: var(--text); background: var(--card); outline: none; transition: border-color 0.2s; }
+  .field-input:focus { border-color: var(--blue-mid); }
+  .enter-btn { width: 100%; padding: 16px; background: var(--blue-mid); color: #fff; font-size: 17px; font-weight: 600; border: none; border-radius: var(--radius); cursor: pointer; margin-top: 4px; }
+  .enter-btn:hover { background: var(--blue); }
+
+  /* DASHBOARD */
+  .dash-header { background: var(--card); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 50; }
+  .dash-header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; flex-wrap: wrap; }
+  .dash-title { font-size: 16px; font-weight: 700; }
+  .session-pill { background: var(--blue-bg); color: var(--blue); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+  .live-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; margin-right: 5px; animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .live-label { font-size: 12px; color: #27500A; font-weight: 500; display: flex; align-items: center; }
+  .share-btn { padding: 8px 16px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-mid); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .share-btn:hover { background: #B5D4F4; }
+
+  .dash-content { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat-card { background: var(--card); border-radius: var(--radius-sm); border: 1px solid var(--border); padding: 16px; text-align: center; }
+  .stat-card .stat-num { font-size: 28px; font-weight: 800; }
+  .stat-card .stat-label { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .stat-card.blue .stat-num { color: var(--blue); }
+  .stat-card.green .stat-num { color: var(--green); }
+  .stat-card.amber .stat-num { color: var(--amber); }
+  .stat-card.purple .stat-num { color: var(--purple); }
+
+  .section-title { font-size: 14px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .sort-btn { font-size: 12px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text2); cursor: pointer; text-transform: none; font-weight: 500; letter-spacing: 0; }
+  .sort-btn.active { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-mid); }
+
+  .participants-grid { display: grid; gap: 10px; }
+  .p-card { background: var(--card); border-radius: var(--radius-sm); border: 1px solid var(--border); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; transition: border-color 0.2s; }
+  .p-card.completed { border-left: 3px solid var(--green-mid); }
+  .p-card.in-progress { border-left: 3px solid var(--amber-mid); }
+  .p-name { font-size: 15px; font-weight: 600; }
+  .p-team { font-size: 12px; color: var(--text3); margin-top: 1px; }
+  .p-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .p-progress-bar { height: 4px; background: #e8e8e8; border-radius: 2px; overflow: hidden; margin-top: 6px; }
+  .p-progress-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
+  .p-progress-fill.done { background: var(--green-mid); }
+  .p-progress-fill.going { background: var(--amber-mid); }
+  .status-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+  .status-badge.done { background: var(--correct-bg); color: var(--correct); }
+  .status-badge.going { background: var(--amber-bg); color: var(--amber); }
+  .p-score-block { text-align: right; }
+  .p-score-big { font-size: 22px; font-weight: 800; color: var(--blue); }
+  .p-score-sub { font-size: 11px; color: var(--text3); }
+  .p-answered { font-size: 12px; color: var(--text3); }
+
+  .breakdown-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .breakdown-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+  .breakdown-pill.m { background: var(--blue-bg); color: var(--blue); }
+  .breakdown-pill.l { background: var(--green-bg); color: var(--green); }
+  .breakdown-pill.c { background: var(--purple-bg); color: var(--purple); }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text3); }
+  .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+
+  .share-box { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
+  .share-box h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .link-row { display: flex; gap: 8px; }
+  .link-input { flex: 1; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; background: var(--bg); color: var(--text2); outline: none; }
+  .copy-btn { padding: 10px 16px; background: var(--blue-mid); color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .copy-btn.copied { background: var(--green-mid); }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  @media(max-width:500px){
+    .dash-header-inner { height: auto; padding: 12px 0; gap: 8px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .p-card { grid-template-columns: 1fr; }
+    .p-score-block { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+<div class="screen active" id="screen-setup">
+  <div class="setup-wrap">
+    <div class="setup-logo">📋</div>
+    <h1 class="setup-title">Facilitator Dashboard</h1>
+    <p class="setup-sub">Enter a session code to monitor participants in real time. Share the same code with your learners.</p>
+    <div class="field-group">
+      <div class="field-label">Session code</div>
+      <input class="field-input" id="setup-code" type="text" placeholder="e.g. APR14 or COHORT3" style="text-transform:uppercase;font-weight:700;letter-spacing:1px;" autocomplete="off" />
+    </div>
+    <button class="enter-btn" onclick="enterDashboard()">Open Dashboard →</button>
+  </div>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div class="screen" id="screen-dash">
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="dash-title">Manager, Leader or Coach</div>
+        <div class="session-pill" id="dash-session-pill">—</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="live-label"><span class="live-dot"></span>Live</div>
+        <button class="share-btn" onclick="toggleShareBox()">Share link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-content">
+    <div id="share-box-wrap" style="display:none;">
+      <div class="share-box">
+        <h3>Share this link with participants</h3>
+        <div class="link-row">
+          <input class="link-input" id="share-link-input" readonly />
+          <button class="copy-btn" id="copy-btn" onclick="copyLink()">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card blue"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Participants</div></div>
+      <div class="stat-card green"><div class="stat-num" id="stat-done">0</div><div class="stat-label">Completed</div></div>
+      <div class="stat-card amber"><div class="stat-num" id="stat-progress">0</div><div class="stat-label">In progress</div></div>
+      <div class="stat-card purple"><div class="stat-num" id="stat-avg">—</div><div class="stat-label">Avg score</div></div>
+    </div>
+
+    <div class="section-title">
+      <span>Participants</span>
+      <div style="display:flex;gap:6px;">
+        <button class="sort-btn active" id="sort-score" onclick="setSort('score')">By score</button>
+        <button class="sort-btn" id="sort-name" onclick="setSort('name')">By name</button>
+        <button class="sort-btn" id="sort-team" onclick="setSort('team')">By team</button>
+      </div>
+    </div>
+
+    <div class="participants-grid" id="participants-grid">
+      <div class="empty-state">
+        <div class="icon">⏳</div>
+        <p>Waiting for participants to join…</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = 'https://yhpetiytyenkgmwhjmyt.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlocGV0aXl0eWVua2dtd2hqbXl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTIxMTQsImV4cCI6MjA5MTc2ODExNH0.2SOJY4-D0hS_k4JJEfwpqWNhz--wq9QUNKEM3SNwgg8';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let participants = [];
+let sessionCode = '';
+let sortBy = 'score';
+let gamePageUrl = '';
+
+function getParams(){
+  const p = new URLSearchParams(window.location.search);
+  return (p.get('session')||'').toUpperCase().trim();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const code = getParams();
+  if(code){ document.getElementById('setup-code').value = code; enterDashboard(); }
+});
+
+function enterDashboard(){
+  const code = document.getElementById('setup-code').value.trim().toUpperCase();
+  if(!code) return;
+  sessionCode = code;
+  document.getElementById('screen-setup').classList.remove('active');
+  document.getElementById('screen-dash').classList.add('active');
+  document.getElementById('dash-session-pill').textContent = code;
+  gamePageUrl = window.location.href.replace('facilitator.html','game.html').replace(/\?.*$/,'') + '?session=' + encodeURIComponent(code);
+  document.getElementById('share-link-input').value = gamePageUrl;
+  loadParticipants();
+  subscribeRealtime();
+}
+
+async function loadParticipants(){
+  const { data } = await sb.from('participants').select('*').eq('session_code', sessionCode).order('created_at');
+  if(data){ participants = data; renderParticipants(); }
+}
+
+function subscribeRealtime(){
+  sb.channel('participants:'+sessionCode)
+    .on('postgres_changes', { event:'*', schema:'public', table:'participants', filter:'session_code=eq.'+sessionCode }, payload => {
+      if(payload.eventType === 'INSERT'){ participants.push(payload.new); }
+      else if(payload.eventType === 'UPDATE'){ const i = participants.findIndex(p=>p.id===payload.new.id); if(i>-1) participants[i]=payload.new; else participants.push(payload.new); }
+      else if(payload.eventType === 'DELETE'){ participants = participants.filter(p=>p.id!==payload.old.id); }
+      renderParticipants();
+    }).subscribe();
+}
+
+function setSort(s){ sortBy=s; document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active')); document.getElementById('sort-'+s).classList.add('active'); renderParticipants(); }
+
+function renderParticipants(){
+  const total = participants.length;
+  const done = participants.filter(p=>p.completed).length;
+  const inprog = participants.filter(p=>!p.completed && p.total_answered > 0).length;
+  const avg = total ? Math.round(participants.reduce((a,p)=>a+p.total_correct,0)/total) : null;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-progress').textContent = inprog;
+  document.getElementById('stat-avg').textContent = avg !== null ? avg : '—';
+
+  if(!total){ document.getElementById('participants-grid').innerHTML = '<div class="empty-state"><div class="icon">⏳</div><p>Waiting for participants to join…</p></div>'; return; }
+
+  let sorted = [...participants];
+  if(sortBy==='score') sorted.sort((a,b)=>b.total_correct-a.total_correct || b.total_answered-a.total_answered);
+  else if(sortBy==='name') sorted.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sortBy==='team') sorted.sort((a,b)=>(a.team_name||'').localeCompare(b.team_name||'') || a.name.localeCompare(b.name));
+
+  const countByCategory = (p, cat) => (p.answers||[]).filter(a=>a.is_correct && a.correct===cat).length;
+  document.getElementById('participants-grid').innerHTML = sorted.map(p => {
+    const pct = Math.round((p.total_answered / 37)*100);
+    const done = p.completed;
+    return `<div class="p-card ${done?'completed':'in-progress'}">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="p-name">${esc(p.name)}</div>
+          ${p.team_name ? `<div class="p-team">· ${esc(p.team_name)}</div>` : ''}
+          <div class="status-badge ${done?'done':'going'}">${done ? 'Done' : `${p.total_answered}/37`}</div>
+        </div>
+        <div class="p-progress-bar" style="max-width:300px;"><div class="p-progress-fill ${done?'done':'going'}" style="width:${pct}%"></div></div>
+        <div class="breakdown-pills" style="margin-top:6px;">
+          <div class="breakdown-pill m">Mgr ${countByCategory(p,'Manager')}</div>
+          <div class="breakdown-pill l">Ldr ${countByCategory(p,'Leader')}</div>
+          <div class="breakdown-pill c">Cch ${countByCategory(p,'Coach')}</div>
+        </div>
+      </div>
+      <div class="p-score-block">
+        <div class="p-score-big">${p.total_correct}</div>
+        <div class="p-score-sub">correct</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function esc(s){ return s ? s.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])) : ''; }
+
+function toggleShareBox(){
+  const el = document.getElementById('share-box-wrap');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function copyLink(){
+  navigator.clipboard.writeText(gamePageUrl).then(()=>{
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
