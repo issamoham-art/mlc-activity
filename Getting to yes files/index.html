@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#071b35">
+<meta name="description" content="A practical 30-minute Genio primer on principled negotiation, BATNA, objective criteria and handling difficult tactics — based on Getting to Yes by Fisher, Ury & Patton.">
+<meta property="og:title" content="Negotiation Before the Room | Genio Talent Development">
+<meta property="og:description" content="Prepare the method, map the interests and enter your negotiation ready to practise.">
+<title>Negotiation Before the Room | Genio Talent Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#071b35;--ink-soft:#102c49;--mineral:#0b5e75;--mineral-light:#287f91;--cobalt:#1e5d9a;--amber:#c4933f;--amber-light:#e2c68e;--paper:#f3ebdd;--paper-light:#fbf7ef;--paper-deep:#e8decd;--charcoal:#1c2a35;--slate:#5d6a72;--line:rgba(7,27,53,.16);--white:#fffefa;--ease:cubic-bezier(.23,1,.32,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+::selection{background:var(--amber-light);color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.7;color:var(--charcoal);background:radial-gradient(circle at 8% 20%,rgba(196,147,63,.08),transparent 22rem),linear-gradient(90deg,rgba(7,27,53,.025) 1px,transparent 1px),var(--paper);background-size:auto,64px 64px,auto;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{cursor:pointer;font:inherit}
+a{color:inherit}
+
+/* ─── HEADER ─── */
+.site-header{position:sticky;top:0;z-index:90;height:68px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(251,247,239,.94);border-bottom:1px solid rgba(7,27,53,.12);backdrop-filter:blur(16px)}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand strong{font-size:.82rem;letter-spacing:.04em}
+.brand small{display:block;font-size:.62rem;color:var(--slate);font-weight:600;letter-spacing:.06em}
+.header-nav{display:flex;align-items:center;gap:1.2rem}
+.header-nav a{font-size:.78rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+.header-nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;font-size:.78rem;font-weight:600;border:1px solid rgba(7,27,53,.28);border-radius:2px;background:transparent;color:var(--ink);transition:background .16s var(--ease)}
+.btn:hover{background:var(--paper-deep)}
+.btn-primary{background:var(--amber);color:var(--ink);border-color:var(--amber);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn-primary:hover{background:#d2a85f}
+.eyebrow{margin:0 0 .6rem;color:var(--mineral);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:min(680px,calc(100vh - 68px));overflow:hidden;background:var(--ink);display:flex;align-items:center}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,17,34,.96) 0%,rgba(4,17,34,.82) 40%,rgba(4,17,34,.35) 75%,rgba(4,17,34,.2) 100%),linear-gradient(0deg,rgba(4,17,34,.5),transparent 45%);z-index:1}
+.hero-orbit{position:absolute;border:1px solid rgba(196,147,63,.2);border-radius:50%;pointer-events:none}
+.hero-orbit-1{width:520px;height:520px;right:8vw;top:7%;transform:rotate(-12deg) scaleY(.45);z-index:2}
+.hero-orbit-2{width:900px;height:900px;right:-30vw;bottom:-50%;transform:rotate(18deg) scaleY(.4);z-index:2}
+.hero-content{position:relative;z-index:3;width:min(1200px,90vw);margin:0 auto;padding:clamp(4rem,10vh,8rem) 0 5rem;color:var(--white)}
+.hero-eyebrow{color:var(--amber-light)}
+.hero h1{max-width:800px;font-size:clamp(2.8rem,6.5vw,6.5rem);line-height:.92;letter-spacing:-.06em;font-weight:600}
+.hero h1 em{display:inline-block;margin-left:.15em;color:var(--amber-light);font-family:'Cormorant Garamond',serif;font-size:.95em;font-weight:500;letter-spacing:-.04em;font-style:italic}
+.hero-deck{max-width:600px;margin:2rem 0 0;color:rgba(255,254,250,.78);font-size:clamp(1rem,1.4vw,1.2rem)}
+.hero-actions{display:flex;align-items:center;gap:1.4rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-actions .time-note{display:inline-flex;align-items:center;gap:.5rem;color:rgba(255,254,250,.65);font-size:.78rem}
+.hero-folio{position:absolute;right:4vw;bottom:2.5rem;z-index:3;text-align:right;color:rgba(255,254,250,.6)}
+.hero-folio span{font-size:.58rem;letter-spacing:.2em}
+.hero-folio strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:500}
+
+/* ─── BRIEFING STRIP ─── */
+.briefing{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding:1.5rem 4vw;background:var(--mineral);color:var(--white)}
+.briefing-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;opacity:.7}
+.briefing-label strong{display:block;font-size:.88rem;opacity:1;letter-spacing:0;margin-top:.15rem}
+.briefing-items{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem}
+.briefing-items span{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600}
+.briefing-items span::before{content:'✓';color:var(--amber-light);font-weight:700}
+
+/* ─── TAB SYSTEM ─── */
+.primer-section{max-width:1240px;margin:0 auto;padding:clamp(3rem,6vw,5rem) 4vw}
+.primer-head{margin-bottom:2.5rem}
+.primer-head h2{font-size:clamp(2rem,4vw,3.8rem);line-height:.98;letter-spacing:-.05em;color:var(--ink)}
+.primer-head>p{max-width:600px;margin-top:1rem;color:var(--slate);font-size:.92rem}
+.tab-bar{display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;border-bottom:2px solid var(--ink);-webkit-overflow-scrolling:touch;padding-bottom:0}
+.tab-btn{flex:0 0 auto;padding:.85rem 1.2rem;background:none;border:none;border-bottom:3px solid transparent;color:var(--slate);font-size:.72rem;font-weight:600;text-align:left;white-space:nowrap;transition:all .18s var(--ease);cursor:pointer;margin-bottom:-2px}
+.tab-btn:hover{background:rgba(255,255,255,.4);color:var(--ink)}
+.tab-btn.active{color:var(--ink);border-bottom-color:var(--amber);background:rgba(255,255,255,.5)}
+.tab-btn .tab-n{display:block;color:var(--amber);font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:.15rem}
+.tab-btn .tab-time{display:block;color:var(--slate);font-size:.6rem;margin-top:.15rem;opacity:.7}
+.tab-panel{display:none;padding:2.5rem 0 1rem;animation:fadeIn .28s var(--ease)}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tab-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line);margin-top:2rem}
+.tab-nav-info{text-align:center;font-size:.78rem;color:var(--slate)}
+.tab-nav-info strong{display:block;color:var(--ink)}
+
+/* ─── MODULE COMPONENTS ─── */
+.module-header{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;margin-bottom:2.5rem;align-items:start}
+.module-number{color:rgba(7,27,53,.1);font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,7vw,6rem);line-height:.8;font-weight:500}
+.module-header h2{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1;letter-spacing:-.045em;color:var(--ink);font-weight:650}
+.module-header h2::after{content:'';display:block;width:72px;height:2px;margin-top:.8rem;background:linear-gradient(90deg,var(--amber) 0 44%,transparent 44% 54%,var(--amber) 54% 100%)}
+.module-header .deck{margin-top:.7rem;color:var(--slate);font-size:.95rem}
+.lead{color:var(--ink);font-size:1.1rem;line-height:1.65;margin-bottom:1.2rem}
+.prose-aside{display:grid;grid-template-columns:1fr 240px;gap:clamp(2rem,5vw,4rem);align-items:start;margin:1.5rem 0 2rem}
+.margin-note{padding:1.2rem 0 1rem 1.3rem;border-left:2px solid var(--amber)}
+.margin-note span{display:block;color:var(--mineral);font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem}
+.margin-note p{color:var(--slate);font-size:.82rem;line-height:1.55}
+
+/* Game comparison */
+.game-compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:2rem 0;background:var(--line)}
+.game-col{padding:2rem;background:var(--paper-light)}
+.game-col.principled{background:rgba(11,94,117,.06)}
+.game-col h3{font-size:1.15rem;color:var(--ink);margin-bottom:.8rem}
+.game-loop{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.game-loop span{padding:.4rem .7rem;font-size:.68rem;font-weight:600;border:1px solid var(--line);background:var(--paper-light)}
+.game-loop .arrow{border:none;background:none;padding:0;color:var(--amber);font-weight:700}
+.game-col p{margin:.8rem 0 0;font-size:.84rem;color:var(--slate)}
+.game-col p strong{color:var(--ink)}
+
+/* Reflection */
+.reflection{position:relative;margin:2rem 0;padding:1.8rem 2rem 1.8rem 4rem;border-left:3px solid var(--amber);background:rgba(196,147,63,.06)}
+.reflection::before{content:'"';position:absolute;left:.8rem;top:.5rem;font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:var(--amber);line-height:1}
+.reflection span{display:block;color:var(--mineral);font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem}
+.reflection p{font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.5;color:var(--ink);font-weight:600}
+
+/* Practice lines */
+.practice-line{display:grid;grid-template-columns:24px 1fr auto;gap:.8rem;align-items:center;padding:1rem 1.2rem;margin:.6rem 0;background:var(--paper-light);border:1px solid var(--line);border-left:3px solid var(--mineral)}
+.practice-line .ql{color:var(--mineral);font-size:1.1rem;font-weight:700}
+.practice-line p{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--ink);line-height:1.4}
+.practice-line button{padding:.3rem .5rem;border:1px solid var(--line);background:var(--paper);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);border-radius:2px}
+.practice-line button:hover{background:var(--paper-deep)}
+.practice-pair{display:flex;flex-direction:column;gap:0}
+
+/* Compass / Four Principles */
+.compass{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:2rem 0;background:var(--line)}
+.principle-card{padding:1.8rem;background:var(--paper-light)}
+.principle-card .topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.principle-card .topline span{color:var(--amber);font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.principle-card .topline .icon{color:var(--mineral);font-size:1.1rem}
+.principle-card h3{font-size:1.1rem;color:var(--ink);margin-bottom:.6rem}
+.principle-card .prompt{color:var(--mineral);font-size:.84rem;font-weight:600;margin-bottom:1rem}
+.principle-card dl{display:flex;flex-direction:column;gap:.5rem}
+.principle-card dt{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.principle-card dd{margin:0;font-size:.8rem;color:var(--charcoal)}
+
+/* Visual split (images) */
+.visual-split{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;margin:2rem 0;align-items:start}
+.editorial-img{position:relative;overflow:hidden;border:1px solid rgba(7,27,53,.15);box-shadow:0 20px 50px rgba(7,27,53,.12)}
+.editorial-img img{width:100%;display:block}
+.editorial-img figcaption{position:absolute;left:0;bottom:0;right:0;padding:1rem 1.2rem;color:var(--white);background:linear-gradient(0deg,rgba(7,27,53,.88),transparent)}
+.editorial-img figcaption span{display:block;color:var(--amber-light);font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.editorial-img figcaption strong{display:block;margin-top:.2rem;font-size:.82rem}
+
+/* People stack */
+.people-stack{display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.people-stack>div{padding:1.2rem;background:var(--paper-light)}
+.people-stack>div>span{color:var(--amber);font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+.people-stack h3{font-size:1rem;color:var(--ink);margin:.3rem 0 .4rem}
+.people-stack p{font-size:.8rem;color:var(--slate);line-height:1.5}
+.people-stack small{display:block;margin-top:.6rem;color:var(--mineral);font-size:.66rem;font-weight:600}
+
+/* Position/Interest model */
+.pos-interest{padding:2.5rem;background:var(--ink);color:var(--white);margin:2rem 0}
+.pos-panel{max-width:560px;margin:0 auto;padding:1.2rem 1.8rem;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.pos-panel span{color:var(--amber-light);font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.pos-panel strong{display:block;margin:.4rem 0;font-family:'Cormorant Garamond',serif;font-size:1.4rem}
+.interest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.5rem}
+.interest-grid div{padding:.8rem;text-align:center;border:1px solid rgba(255,255,255,.15);background:rgba(11,94,117,.24)}
+.interest-grid span{display:block;font-size:.74rem;font-weight:600}
+.interest-grid small{display:block;margin-top:.15rem;color:var(--amber-light);font-size:.56rem;text-transform:uppercase;letter-spacing:.1em}
+
+/* Option sprint */
+.sprint{margin:2rem 0;color:var(--white);background:var(--mineral);box-shadow:0 20px 50px rgba(7,27,53,.14)}
+.sprint-top{padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.18)}
+.sprint-top span{color:var(--amber-light);font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.sprint-top h3{font-size:1.3rem}
+.sprint-top p{color:rgba(255,255,255,.65);font-size:.76rem}
+.sprint-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
+.sprint-step{padding:1.4rem;border-right:1px solid rgba(255,255,255,.15)}
+.sprint-step:last-child{border:none}
+.sprint-step strong{display:block;color:var(--amber-light);font-family:'Cormorant Garamond',serif;font-size:1.4rem}
+.sprint-step span{font-size:.72rem;line-height:1.4;display:block;margin-top:.4rem}
+
+/* Package table */
+.pkg-table{margin:2rem 0;border-top:1px solid var(--ink)}
+.pkg-row{display:grid;grid-template-columns:1fr 1.4fr 1.3fr;gap:1.2rem;padding:1.1rem .8rem;align-items:center;border-bottom:1px solid var(--line)}
+.pkg-head{padding-block:.55rem;background:rgba(7,27,53,.04);color:var(--slate);font-size:.55rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.pkg-row strong{color:var(--ink);font-size:.84rem}
+.pkg-row p{font-size:.76rem;color:var(--slate);line-height:1.5}
+.pkg-row p:last-child{color:var(--mineral);font-weight:600}
+
+/* Criteria */
+.criteria-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin:2rem 0}
+.criteria-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.criteria-list span{padding:.5rem .8rem;font-size:.72rem;font-weight:600;border:1px solid var(--line);background:var(--paper-light)}
+.criteria-test{padding:1.2rem 1.4rem;color:var(--white);background:var(--mineral);margin-top:1.2rem}
+.criteria-test span{display:block;color:var(--amber-light);font-size:.57rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.criteria-test strong{display:block;margin-top:.3rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.35}
+.criteria-steps{margin-top:1.2rem}
+.criteria-steps li{display:grid;grid-template-columns:28px 1fr;gap:.6rem;padding:.6rem 0;color:var(--slate);font-size:.78rem;border-bottom:1px solid var(--line)}
+.criteria-steps li span{color:var(--amber);font-family:'Cormorant Garamond',serif;font-size:1rem}
+.fair-band{margin:2rem 0;padding:1.8rem 2rem;display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;align-items:center;color:var(--white);background:var(--ink)}
+.fair-band h3{font-size:1.3rem}
+.fair-band p{color:rgba(255,255,255,.68);font-size:.82rem}
+
+/* BATNA */
+.batna-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin:2rem 0;align-items:start}
+.batna-visual{position:relative;min-height:360px;overflow:hidden;color:var(--white);background:radial-gradient(circle at 72% 60%,rgba(30,93,154,.3),transparent 32%),linear-gradient(135deg,#071b35,#06162a 58%,#041122);box-shadow:0 20px 50px rgba(7,27,53,.18);padding:2rem;display:flex;flex-direction:column;justify-content:center}
+.batna-visual .label{color:var(--amber-light);font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.5rem}
+.batna-diagram{display:flex;flex-direction:column;gap:1.5rem}
+.batna-row{display:flex;align-items:center;gap:1rem}
+.batna-row .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.batna-row .dot.amber{background:var(--amber);box-shadow:0 0 12px rgba(196,147,63,.4)}
+.batna-row .dot.cobalt{background:var(--cobalt);box-shadow:0 0 12px rgba(30,93,154,.4)}
+.batna-row .line{flex:1;height:2px}
+.batna-row .line.amber{background:linear-gradient(90deg,var(--amber),var(--amber-light))}
+.batna-row .line.cobalt{background:var(--cobalt)}
+.batna-row span{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.batna-gate{align-self:center;padding:.8rem 1rem;background:rgba(196,147,63,.15);border:1px solid var(--amber);text-align:center}
+.batna-gate span{display:block;color:rgba(255,255,255,.55);font-size:.5rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.batna-gate strong{display:block;color:var(--amber-light);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem}
+.batna-summary .lead{margin-bottom:1rem}
+.power-insight{padding:1.3rem 1.5rem;border-left:3px solid var(--amber);background:var(--paper-light);border:1px solid var(--line);margin:1rem 0}
+.power-insight span{display:block;color:var(--mineral);font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3rem}
+.power-insight p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.4;color:var(--ink);font-weight:600}
+.disclosure{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:1.2rem 0}
+.disclosure>div{padding:1.2rem;background:rgba(255,255,255,.45)}
+.disclosure span{color:var(--amber);font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.disclosure p{margin:.35rem 0 0;color:var(--slate);font-size:.78rem}
+.batna-path{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:2rem 0;color:var(--white);background:var(--mineral)}
+.batna-step{padding:1.4rem;border-right:1px solid rgba(255,255,255,.15)}
+.batna-step:last-child{border:0}
+.batna-step>span{color:var(--amber-light);font-family:'Cormorant Garamond',serif;font-size:1.4rem}
+.batna-step strong{display:block;margin-top:.8rem;font-size:.88rem}
+.batna-step p{margin:.4rem 0 0;color:rgba(255,255,255,.65);font-size:.7rem}
+
+/* Resistance */
+.redirect-table{margin:2rem 0;border-top:1px solid var(--ink)}
+.redirect-head,.redirect-row{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:1rem;padding:1rem .7rem;align-items:center;border-bottom:1px solid var(--line)}
+.redirect-head{padding-block:.55rem;background:rgba(7,27,53,.04);color:var(--slate);font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.redirect-row strong{color:var(--ink);font-size:.78rem}
+.redirect-row>span{color:var(--slate);font-size:.72rem}
+.redirect-row p{color:var(--mineral);font-size:.76rem;font-weight:600}
+.silence-box{margin:2rem 0;padding:1.8rem;display:grid;grid-template-columns:56px 1fr;gap:1.2rem;color:var(--white);background:var(--ink)}
+.silence-box .icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;color:var(--amber);font-size:1.3rem}
+.silence-box h3{font-size:1.3rem;margin-bottom:.3rem}
+.silence-box p{color:rgba(255,255,255,.65);font-size:.82rem}
+.tactics-intro{margin:2.5rem 0 1rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.tactics-intro h3{font-size:1.6rem;color:var(--ink)}
+.three-step{display:flex;align-items:center;gap:.5rem;color:var(--slate);font-size:.66rem;font-weight:600}
+.three-step strong{color:var(--amber);font-family:'Cormorant Garamond',serif;font-size:.95rem}
+.three-step .arr{color:var(--amber)}
+.tactic-accordion{border-top:1px solid var(--ink)}
+.tactic-item{border-bottom:1px solid var(--line)}
+.tactic-toggle{width:100%;padding:1rem .5rem;display:flex;justify-content:space-between;align-items:center;background:none;border:none;text-align:left;transition:background .16s var(--ease)}
+.tactic-toggle:hover{background:rgba(255,255,255,.3)}
+.tactic-toggle small{display:block;color:var(--mineral);font-size:.54rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tactic-toggle strong{display:block;color:var(--ink);font-size:.84rem;margin-top:.15rem}
+.tactic-toggle .chevron{font-size:.8rem;color:var(--slate);transition:transform .2s var(--ease)}
+.tactic-item.open .chevron{transform:rotate(180deg)}
+.tactic-body{display:none;padding:0 .5rem 1.2rem}
+.tactic-item.open .tactic-body{display:block}
+.tactic-body p{max-width:720px;color:var(--slate);font-size:.8rem}
+.tactic-body blockquote{margin:1rem 0 0;padding:.7rem 1rem;font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-weight:600;color:var(--ink);background:rgba(255,255,255,.45);border-left:2px solid var(--amber)}
+
+/* Canvas */
+.canvas-toolbar{padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--white);background:var(--ink);flex-wrap:wrap}
+.canvas-toolbar span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.canvas-toolbar button{color:rgba(255,255,255,.7);font-size:.66rem;padding:.3rem .5rem;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:2px}
+.canvas-toolbar button:hover{background:rgba(255,255,255,.1)}
+.prep-canvas{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:1px;background:var(--line)}
+.canvas-field{display:flex;flex-direction:column;gap:.7rem;padding:1.3rem;background:var(--paper-light)}
+.canvas-field>span{display:flex;align-items:center;gap:.6rem;color:var(--ink);font-size:.84rem;font-weight:700}
+.canvas-field>span small{color:var(--amber);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500}
+.canvas-field textarea{width:100%;min-height:110px;padding:.8rem;resize:vertical;color:var(--ink);font:inherit;font-size:.76rem;line-height:1.5;background:rgba(243,235,221,.5);border:1px solid var(--line);border-radius:0;outline:0;transition:border .16s var(--ease),background .16s var(--ease)}
+.canvas-field textarea::placeholder{color:rgba(93,106,114,.55)}
+.canvas-field textarea:focus{background:var(--white);border-color:var(--mineral);box-shadow:0 0 0 2px rgba(11,94,117,.1)}
+.rehearsal{margin:2.5rem 0;padding:2rem 2.5rem;color:var(--white);background:var(--mineral);box-shadow:0 20px 60px rgba(7,27,53,.14)}
+.rehearsal h3{max-width:560px;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1;letter-spacing:-.035em;margin-bottom:1rem}
+.rehearsal .btn{color:var(--ink);background:var(--amber-light);border-color:var(--amber-light)}
+.closing{display:grid;grid-template-columns:40px 1fr;gap:1rem;margin-top:1.5rem;align-items:start}
+.closing .dot{width:28px;height:28px;border:2px solid var(--amber);border-radius:50%;display:grid;place-items:center}
+.closing .dot::after{content:'';width:6px;height:6px;background:var(--amber);border-radius:50%}
+.closing p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.4;color:var(--ink)}
+
+/* Source note */
+.source-note{padding:3rem 4vw;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 3rem;color:var(--white);background:var(--ink)}
+.source-note p{flex:1 1 400px;color:rgba(255,255,255,.6);font-size:.78rem}
+.source-note a{color:var(--white);font-size:.72rem;font-weight:700;text-decoration-color:var(--amber);text-underline-offset:4px}
+
+/* Footer */
+.site-footer{padding:2.5rem 4vw;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--line)}
+.site-footer img{width:100px;object-fit:contain}
+.site-footer p{color:var(--slate);font-size:.78rem;flex:1;text-align:center}
+.site-footer a{color:var(--mineral);font-size:.72rem;font-weight:600;text-decoration:none}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);padding:.7rem 1.4rem;background:var(--ink);color:var(--white);font-size:.78rem;font-weight:600;border-radius:2px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:999;opacity:0;transition:opacity .2s var(--ease);pointer-events:none}
+.toast.show{opacity:1}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .prose-aside,.visual-split,.criteria-layout,.batna-grid,.fair-band{grid-template-columns:1fr}
+  .compass{grid-template-columns:1fr}
+  .game-compare{grid-template-columns:1fr}
+  .sprint-steps{grid-template-columns:1fr 1fr}
+  .batna-path{grid-template-columns:1fr 1fr}
+  .interest-grid{grid-template-columns:1fr 1fr}
+  .disclosure{grid-template-columns:1fr}
+  .prep-canvas{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .hero h1{font-size:2.8rem}
+  .hero-folio{display:none}
+  .module-header{grid-template-columns:1fr}
+  .module-number{font-size:3.5rem}
+  .sprint-steps{grid-template-columns:1fr}
+  .batna-path{grid-template-columns:1fr}
+  .interest-grid{grid-template-columns:1fr}
+  .redirect-head{display:none}
+  .redirect-row{grid-template-columns:1fr;gap:.3rem}
+  .pkg-row,.pkg-head{grid-template-columns:1fr;gap:.4rem}
+  .pkg-head span:not(:first-child){display:none}
+  .tab-bar{gap:0}
+  .tab-btn{padding:.7rem .8rem}
+}
+@media print{
+  @page{margin:14mm}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{font-size:10pt;background:white}
+  .site-header,.hero-actions,.briefing,.tab-bar,.tab-nav,.canvas-toolbar button,.practice-line button,.source-note a,.site-footer,.toast{display:none!important}
+  .tab-panel{display:block!important;break-before:page}
+  .prep-canvas{display:grid}
+  .canvas-field textarea{min-height:40mm}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a class="brand" href="#top">
+    <img src="images/logo.jpg" alt="Genio — Grow Your Talent">
+    <span><strong>Negotiation Primer</strong><small>Pre-training field guide</small></span>
+  </a>
+  <nav class="header-nav">
+    <a href="https://www.genio-me.com/" target="_blank" rel="noreferrer">Genio website</a>
+    <button class="btn" onclick="window.print()">🖨 Print</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-orbit hero-orbit-1"></div>
+  <div class="hero-orbit hero-orbit-2"></div>
+  <div class="hero-content">
+    <p class="eyebrow hero-eyebrow">Genio pre-training field guide · 30 minutes</p>
+    <h1>Prepare the method.<br><em>Then enter the room.</em></h1>
+    <p class="hero-deck">Eight focused modules to help you see beneath positions, create better choices, and make decisions that survive pressure.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="selectTab(0);document.getElementById('primer').scrollIntoView({behavior:'smooth'})">Open the primer →</button>
+      <span class="time-note">⏱ One topic at a time · no long article</span>
+    </div>
+  </div>
+  <div class="hero-folio"><span>FIELD NOTE</span><strong>№ 01</strong></div>
+</section>
+
+<!-- BRIEFING -->
+<div class="briefing">
+  <div class="briefing-label"><span>Before training</span><strong>You will be ready to…</strong></div>
+  <div class="briefing-items">
+    <span>diagnose the game</span>
+    <span>map both sides</span>
+    <span>develop a BATNA</span>
+    <span>redirect pressure</span>
+  </div>
+</div>
+
+<!-- PRIMER -->
+<section class="primer-section" id="primer">
+  <div class="primer-head">
+    <p class="eyebrow">Your 30-minute route</p>
+    <h2>Eight focused modules.<br>One prepared negotiator.</h2>
+    <p>Select any topic. The preparation canvas keeps your notes in this browser.</p>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar" id="tabBar" role="tablist"></div>
+
+  <!-- TAB PANELS -->
+  <div id="tabPanels"></div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="btn" id="prevBtn" onclick="moveTab(-1)">← Previous</button>
+    <div class="tab-nav-info"><span id="navLabel">Module 1 of 8</span><strong id="navTitle"></strong></div>
+    <button class="btn" id="nextBtn" onclick="moveTab(1)">Next →</button>
+  </div>
+
+  <!-- SOURCE -->
+  <div class="source-note">
+    <p>This original Genio learning aid synthesizes core concepts from Roger Fisher, William Ury & Bruce Patton's <cite>Getting to Yes</cite>. It is a pre-training orientation, not a substitute for the full book.</p>
+    <a href="https://www.genio-me.com/" target="_blank" rel="noreferrer">Explore Genio Talent Development →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <img src="images/logo.jpg" alt="Genio — Grow Your Talent">
+  <p>Practical thinking for better conversations, decisions and agreements.</p>
+  <a href="#top">Back to top</a>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ──── DATA ────
+const CH = [
+  {id:'change-game', n:'01', label:'Change the game', time:'3 min'},
+  {id:'four-principles', n:'02', label:'Four principles', time:'5 min'},
+  {id:'below-positions', n:'03', label:'People & interests', time:'5 min'},
+  {id:'create-value', n:'04', label:'Create value', time:'4 min'},
+  {id:'fairness', n:'05', label:'Use fair criteria', time:'3 min'},
+  {id:'batna', n:'06', label:'Build power', time:'4 min'},
+  {id:'resistance', n:'07', label:'Handle pressure', time:'4 min'},
+  {id:'prepare', n:'08', label:'Prepare your case', time:'2 min'},
+];
+
+const TACTICS = [
+  {cat:'Deliberate deception',title:'Questionable facts or promises',resp:'Verify important assertions independently. Where future compliance is uncertain, add milestones, guarantees, review points or contingent consequences.',line:'Let\'s agree on how we will verify that information before either of us relies on it.'},
+  {cat:'Deliberate deception',title:'Unclear authority',resp:'Confirm approval authority before exchanging concessions. If a second approval is needed, treat the work as a joint draft and reserve equal freedom to reconsider.',line:'What can each of us approve in this room, and what still requires authorization?'},
+  {cat:'Psychological warfare',title:'Good-cop/bad-cop or personal pressure',resp:'Name the pattern tentatively and return to the merits. Do not reward discomfort with an impulsive concession; change the setting, pause or restate the relevant standard.',line:'The tone is making it harder to assess the proposal. Can we return to the basis for the figure?'},
+  {cat:'Positional pressure',title:'Extreme or escalating demands',resp:'Ask for the reasoning and objective standards. If closed issues keep reopening, negotiate a rule for closure before continuing the substance.',line:'Can we agree that closed points stay closed unless both sides reopen them?'},
+  {cat:'Positional pressure',title:'Threats or take-it-or-leave-it',resp:'Ask how the proposal was derived, compare the complete package with objective criteria and your BATNA, and decline to decide under manufactured urgency.',line:'We still need to assess the proposal against the relevant standards and our alternatives.'},
+  {cat:'Positional pressure',title:'Artificial deadlines or calculated delay',resp:'Make timing explicit and continue improving your alternatives so that delay does not steadily transfer power to the other side.',line:'What objective event makes this deadline necessary, and what changes if we meet tomorrow?'},
+];
+
+const CANVAS = [
+  {id:'people',n:'01',title:'People & process',prompt:'Perceptions, emotions, stakeholders or approval pressures…'},
+  {id:'ourInterests',n:'02',title:'Our interests',prompt:'What must the outcome protect or enable? Rank the priorities…'},
+  {id:'theirInterests',n:'03',title:'Their likely interests',prompt:'What do we know, assume and still need to ask?…'},
+  {id:'options',n:'04',title:'Options',prompt:'Three packages across timing, risk, scope, price or service…'},
+  {id:'criteria',n:'05',title:'Criteria',prompt:'Market evidence, precedent, expert standards or fair procedure…'},
+  {id:'batna',n:'06',title:'BATNA & trip wire',prompt:'What will we actually do without agreement? When do we pause?…'},
+];
+
+const SCRIPTS = [
+  'Could we step back from our two proposals and agree first on what the solution needs to accomplish?',
+  'Help me understand what that date protects for you.',
+  'What concern would a different arrangement fail to address?',
+  'Before we decide, could we spend ten minutes generating packages neither of us is committing to?',
+  'What standard would be fair to apply to both of us?',
+  'What would you change in this proposal to make it workable?',
+];
+
+// ──── MODULE HTML ────
+function PL(text) {
+  return `<div class="practice-line"><span class="ql">?</span><p>"${text}"</p><button onclick="copyText('${text.replace(/'/g,"\\'")}')">COPY</button></div>`;
+}
+
+const PANELS = {
+'change-game': `
+<div class="module-header"><span class="module-number">01</span><div><p class="eyebrow">Change the game</p><h2>The argument is rarely the real problem.</h2><p class="deck">Negotiation is not a choice between being agreeable and being aggressive. First decide which game you will play.</p></div></div>
+<div class="prose-aside"><div><p class="lead">Soft and hard bargaining both defend positions. Principled negotiation changes the work: examine the people, interests, options and standards before trading concessions.</p></div><div class="margin-note"><span>Reframe success</span><p>Aim for a wise, workable and durable agreement — not agreement at any price.</p></div></div>
+<div class="game-compare"><div class="game-col"><p class="eyebrow">Positional game</p><h3>Defend the answer</h3><div class="game-loop"><span>State</span><span class="arrow">→</span><span>Defend</span><span class="arrow">→</span><span>Concede</span></div><p>The question becomes: <strong>Who gives in?</strong></p></div><div class="game-col principled"><p class="eyebrow">Principled game</p><h3>Improve the decision</h3><div class="game-loop"><span>Understand</span><span class="arrow">→</span><span>Create</span><span class="arrow">→</span><span>Test</span></div><p>The question becomes: <strong>What should we do?</strong></p></div></div>
+<div class="reflection"><span>Pause · 30 seconds</span><p>Are you trying to change their position — or change the way the problem is being solved?</p></div>
+`,
+
+'four-principles': `
+<div class="module-header"><span class="module-number">02</span><div><p class="eyebrow">The operating system</p><h2>Work all four principles.</h2><p class="deck">This is a system, not a menu. Each lens corrects a different failure mode in the room.</p></div></div>
+<div class="compass">
+  <div class="principle-card"><div class="topline"><span>01</span><span class="icon">👥</span></div><h3>People</h3><p class="prompt">What human or process issue is shaping the substance?</p><dl><div><dt>Common error</dt><dd>Treating the person as the problem.</dd></div><div><dt>Better move</dt><dd>Support the people; stay rigorous about the problem.</dd></div></dl></div>
+  <div class="principle-card"><div class="topline"><span>02</span><span class="icon">🎯</span></div><h3>Interests</h3><p class="prompt">Why does each side want what it says it wants?</p><dl><div><dt>Common error</dt><dd>Debating demands at face value.</dd></div><div><dt>Better move</dt><dd>Surface needs, fears, constraints and priorities.</dd></div></dl></div>
+  <div class="principle-card"><div class="topline"><span>03</span><span class="icon">🔀</span></div><h3>Options</h3><p class="prompt">What packages could meet important interests on both sides?</p><dl><div><dt>Common error</dt><dd>Searching immediately for one answer.</dd></div><div><dt>Better move</dt><dd>Invent broadly before evaluating or committing.</dd></div></dl></div>
+  <div class="principle-card"><div class="topline"><span>04</span><span class="icon">⚖️</span></div><h3>Criteria</h3><p class="prompt">What independent standard should guide the decision?</p><dl><div><dt>Common error</dt><dd>Splitting the difference or yielding to pressure.</dd></div><div><dt>Better move</dt><dd>Test proposals for legitimacy, practicality and reciprocity.</dd></div></dl></div>
+</div>
+${PL('Could we step back from our two proposals and agree first on what the solution needs to accomplish?')}
+`,
+
+'below-positions': `
+<div class="module-header"><span class="module-number">03</span><div><p class="eyebrow">People + interests</p><h2>Go below the visible demand.</h2><p class="deck">Treat perception, emotion and communication as real issues — then uncover what each position protects.</p></div></div>
+<div class="visual-split">
+  <figure class="editorial-img"><img src="images/interests.jpg" alt="Cutaway showing visible demands above hidden interests"><figcaption><span>Visual model</span><strong>Positions are visible. Interests do the structural work.</strong></figcaption></figure>
+  <div class="people-stack">
+    <div><span>01</span><h3>Perception</h3><p>Explain how the situation makes sense inside their constraints without assuming intent.</p><small>What do they see that we do not?</small></div>
+    <div><span>02</span><h3>Emotion</h3><p>Name fear, frustration or status concerns without assigning motives.</p><small>What needs to be heard before we solve?</small></div>
+    <div><span>03</span><h3>Communication</h3><p>Summarize, check and describe impact rather than declaring intention.</p><small>What did they mean — and hear?</small></div>
+  </div>
+</div>
+<div class="pos-interest"><div class="pos-panel"><span>Position</span><strong>"We need delivery by the 15th."</strong></div><div class="interest-grid"><div><span>Deadline</span><small>timing</small></div><div><span>Confidence</span><small>recognition</small></div><div><span>Continuity</span><small>risk</small></div><div><span>Cash flow</span><small>economics</small></div></div></div>
+<div class="practice-pair">${PL('Help me understand what that date protects for you.')}${PL('What concern would a different arrangement fail to address?')}</div>
+`,
+
+'create-value': `
+<div class="module-header"><span class="module-number">04</span><div><p class="eyebrow">Options for mutual gain</p><h2>Create before you claim.</h2><p class="deck">Separate invention from commitment. The first workable answer is rarely the full opportunity.</p></div></div>
+<div class="prose-aside"><div><p class="lead">Label every suggestion an illustration rather than an offer. Generate several complete packages, postpone criticism, then evaluate the set against interests and criteria.</p></div><div class="margin-note"><span>Where value hides</span><p>Explore differences in timing, risk preferences, priorities, capabilities and beliefs about the future.</p></div></div>
+<div class="sprint"><div class="sprint-top"><span>10-minute tool</span><h3>The option sprint</h3><p>Nothing suggested in this phase is an offer.</p></div><div class="sprint-steps"><div class="sprint-step"><strong>01</strong><span>Define success</span></div><div class="sprint-step"><strong>02</strong><span>Generate freely</span></div><div class="sprint-step"><strong>03</strong><span>Build packages</span></div><div class="sprint-step"><strong>04</strong><span>Test the set</span></div></div></div>
+<div class="pkg-table"><div class="pkg-row pkg-head"><span>Package</span><span>Design logic</span><span>Useful question</span></div><div class="pkg-row"><strong>Different form</strong><p>Change timing, risk, scope or service — not only price.</p><p>What costs us less than it is worth to them?</p></div><div class="pkg-row"><strong>Contingent deal</strong><p>Let future evidence decide when forecasts differ.</p><p>If X happens, what should follow?</p></div><div class="pkg-row"><strong>Process solution</strong><p>Use a pilot, phase, review point or expert.</p><p>What reversible step could create evidence?</p></div></div>
+${PL('Before we decide, could we spend ten minutes generating packages neither of us is committing to?')}
+`,
+
+'fairness': `
+<div class="module-header"><span class="module-number">05</span><div><p class="eyebrow">Objective criteria</p><h2>Make fairness operational.</h2><p class="deck">When interests conflict, move from willpower to a basis both sides can defend.</p></div></div>
+<div class="criteria-layout">
+  <div><p class="lead">A strong standard is independent of either side's will, legitimate in the field, practical, current and closely comparable.</p><div class="criteria-list"><span>Market value</span><span>Precedent</span><span>Professional standard</span><span>Expert judgment</span><span>Cost & efficiency</span><span>Reciprocity</span></div></div>
+  <div><div class="criteria-test"><span>Reciprocity test</span><strong>Would we accept this rule if our roles were reversed?</strong></div><ol class="criteria-steps"><li><span>1</span>Search jointly for a fair basis.</li><li><span>2</span>Reason openly about relevance.</li><li><span>3</span>Yield to a better reason — not pressure.</li></ol></div>
+</div>
+<div class="fair-band"><div><p class="eyebrow" style="color:var(--amber-light)">If standards do not finish the job</p><h3>Design a fair procedure.</h3></div><p>Take turns, seek an expert opinion, use mediation, or agree on the rule before knowing which side it favors.</p></div>
+${PL('We may prefer different standards. How should we decide which is more relevant here?')}
+`,
+
+'batna': `
+<div class="module-header"><span class="module-number">06</span><div><p class="eyebrow">BATNA + power</p><h2>Build power before the meeting.</h2><p class="deck">The quality of your no-agreement alternative changes what you can reject, accept and calmly examine.</p></div></div>
+<div class="batna-grid">
+  <div class="batna-visual"><div class="label">Decision lens / 06</div><div class="batna-diagram"><div class="batna-row"><span style="color:var(--amber-light)">Proposed package</span><div class="line amber"></div><div class="dot amber"></div></div><div class="batna-gate"><span>Accept only above</span><strong>Threshold</strong></div><div class="batna-row"><div class="dot cobalt"></div><div class="line cobalt"></div><span>BATNA</span></div></div></div>
+  <div class="batna-summary"><p class="lead">Your BATNA is what you will actually do if no agreement is reached. It is not a target, threat or wish list.</p><div class="power-insight"><span>Power insight</span><p>Resources matter when you convert them into better alternatives.</p></div><div class="disclosure"><div><span>Reveal it</span><p>when a strong BATNA corrects a harmful assumption.</p></div><div><span>Protect it</span><p>when disclosure only exposes weakness.</p></div></div></div>
+</div>
+<div class="batna-path"><div class="batna-step"><span>01</span><strong>Invent</strong><p>List realistic no-deal actions.</p></div><div class="batna-step"><span>02</span><strong>Improve</strong><p>Make promising options executable.</p></div><div class="batna-step"><span>03</span><strong>Select</strong><p>Choose the one you would pursue.</p></div><div class="batna-step"><span>04</span><strong>Compare</strong><p>Judge every full package against it.</p></div></div>
+`,
+
+'resistance': `
+<div class="module-header"><span class="module-number">07</span><div><p class="eyebrow">Resistance + tactics</p><h2>Do not push back. Redirect.</h2><p class="deck">Turn pressure toward interests, options, standards and the process itself.</p></div></div>
+<div class="visual-split"><figure class="editorial-img"><img src="images/jujitsu.jpg" alt="Force redirected around a shared problem"><figcaption><span>Negotiation jujitsu</span><strong>Give the attack a more useful destination.</strong></figcaption></figure><div class="silence-box"><div class="icon">⏸</div><div><p class="eyebrow" style="color:var(--amber-light)">Questions + silence</p><h3>Ask one clear question.</h3><p>Listen, summarize, then pause. Silence creates room to explain or reconsider without losing face.</p></div></div></div>
+<div class="redirect-table"><div class="redirect-head"><span>Their move</span><span>Your instinct</span><span>Principled redirect</span></div><div class="redirect-row"><strong>A fixed position</strong><span>Reject or accept</span><p>What concern is this designed to address?</p></div><div class="redirect-row"><strong>Attack your idea</strong><span>Defend it</span><p>What would make it workable?</p></div><div class="redirect-row"><strong>Attack you</strong><span>Counterattack</span><p>What evidence would resolve the concern?</p></div><div class="redirect-row"><strong>A weak answer</strong><span>Rescue silence</span><p>Pause. Let the question work.</p></div></div>
+<div class="tactics-intro"><div><p class="eyebrow">Dirty tactics</p><h3>Negotiate the rules of the game.</h3></div><div class="three-step"><span><strong>1</strong> Recognize</span><span class="arr">→</span><span><strong>2</strong> Raise</span><span class="arr">→</span><span><strong>3</strong> Reset the process</span></div></div>
+<div class="tactic-accordion" id="tacticsAccordion"></div>
+`,
+
+'prepare': `
+<div class="module-header"><span class="module-number">08</span><div><p class="eyebrow">Your pre-room canvas</p><h2>Arrive ready to practise.</h2><p class="deck">Bring one real negotiation into training. Your notes remain only in this browser.</p></div></div>
+<div class="canvas-toolbar"><span>📋 Genio six-box preparation canvas</span><div><button onclick="clearCanvas()">Clear</button> <button onclick="window.print()">Print</button></div></div>
+<div class="prep-canvas" id="prepCanvas"></div>
+<div class="rehearsal"><p class="eyebrow" style="color:var(--amber-light)">Final rehearsal</p><h3>Prepare the opening, three questions, one standard and one exit line.</h3><button class="btn" onclick="copyScripts()">📋 Copy six practice lines</button><div class="closing"><div class="dot"></div><p>Preparation supplies the structure; <strong>practice turns it into judgment.</strong></p></div></div>
+`
+};
+
+// ──── STATE ────
+let activeTab = 0;
+let notes = {};
+
+// ──── INIT ────
+function init() {
+  // Load saved notes
+  try { notes = JSON.parse(localStorage.getItem('genio-negotiation-canvas') || '{}'); } catch(e) { notes = {}; }
+
+  // Build tab bar
+  const bar = document.getElementById('tabBar');
+  bar.innerHTML = CH.map((c,i) => `<button class="tab-btn${i===0?' active':''}" role="tab" onclick="selectTab(${i})"><span class="tab-n">${c.n}</span><strong>${c.label}</strong><span class="tab-time">${c.time}</span></button>`).join('');
+
+  // Build panels
+  const panels = document.getElementById('tabPanels');
+  panels.innerHTML = CH.map((c,i) => `<div class="tab-panel${i===0?' active':''}" id="panel-${c.id}" role="tabpanel">${PANELS[c.id]}</div>`).join('');
+
+  // Build tactics accordion
+  const acc = document.getElementById('tacticsAccordion');
+  if (acc) {
+    acc.innerHTML = TACTICS.map((t,i) => `<div class="tactic-item" id="tactic-${i}"><button class="tactic-toggle" onclick="toggleTactic(${i})"><div><small>${t.cat}</small><strong>${t.title}</strong></div><span class="chevron">▾</span></button><div class="tactic-body"><p>${t.resp}</p><blockquote>"${t.line}"</blockquote></div></div>`).join('');
+  }
+
+  // Build canvas
+  const canvas = document.getElementById('prepCanvas');
+  if (canvas) {
+    canvas.innerHTML = CANVAS.map(f => `<label class="canvas-field"><span><small>${f.n}</small>${f.title}</span><textarea placeholder="${f.prompt}" rows="4" oninput="saveNote('${f.id}',this.value)">${notes[f.id]||''}</textarea></label>`).join('');
+  }
+
+  updateNav();
+}
+
+function selectTab(i) {
+  activeTab = i;
+  document.querySelectorAll('.tab-btn').forEach((b,j) => b.classList.toggle('active', j===i));
+  document.querySelectorAll('.tab-panel').forEach((p,j) => p.classList.toggle('active', j===i));
+  updateNav();
+
+  // Rebuild canvas if switching to prepare tab
+  if (CH[i].id === 'prepare') {
+    const canvas = document.getElementById('prepCanvas');
+    if (canvas) {
+      canvas.innerHTML = CANVAS.map(f => `<label class="canvas-field"><span><small>${f.n}</small>${f.title}</span><textarea placeholder="${f.prompt}" rows="4" oninput="saveNote('${f.id}',this.value)">${notes[f.id]||''}</textarea></label>`).join('');
+    }
+  }
+}
+
+function moveTab(dir) {
+  const next = Math.min(CH.length-1, Math.max(0, activeTab+dir));
+  selectTab(next);
+  document.getElementById('primer').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function updateNav() {
+  document.getElementById('navLabel').textContent = `Module ${activeTab+1} of ${CH.length}`;
+  document.getElementById('navTitle').textContent = CH[activeTab].label;
+  document.getElementById('prevBtn').disabled = activeTab===0;
+  document.getElementById('nextBtn').disabled = activeTab===CH.length-1;
+}
+
+function saveNote(id, val) { notes[id]=val; localStorage.setItem('genio-negotiation-canvas',JSON.stringify(notes)); }
+function clearCanvas() { notes={}; localStorage.removeItem('genio-negotiation-canvas'); selectTab(activeTab); showToast('Canvas cleared'); }
+
+function copyText(text) { navigator.clipboard.writeText(text).then(()=>showToast('Practice line copied')); }
+function copyScripts() { navigator.clipboard.writeText(SCRIPTS.map(l=>'• '+l).join('\n')).then(()=>showToast('Six practice lines copied')); }
+
+function toggleTactic(i) { document.getElementById('tactic-'+i).classList.toggle('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
